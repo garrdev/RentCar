@@ -1,0 +1,134 @@
+@font-face {
+    font-family: "DM Sans RC";
+    src: url("/asset/DMSans_400Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "DM Sans RC";
+    src: url("/asset/DMSans_700Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-display: swap;
+}
+
+$biru: #1557cf;
+$tinta: #122643;
+$redup: #50647d;
+$garis: #dae3f0;
+
+body.rc {
+    margin: 0;
+    font: 400 16px/1.5 "DM Sans RC", sans-serif;
+    color: $tinta;
+    background: #f4f7fc;
+}
+.rc {
+    a { color: $biru; font-weight: 700; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1, h2 { color: $tinta; font-weight: 700; letter-spacing: -.025em; }
+    h1 { font-size: clamp(1.75rem, 2.7vw, 2.25rem); }
+    p { color: $redup; }
+    :focus-visible { outline: 3px solid $biru; outline-offset: 3px; }
+}
+.rc-merek {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 27px; font-weight: 700; color: $tinta;
+}
+.rc-akun {
+    display: grid; place-items: center;
+    min-height: 100vh; min-height: 100svh;
+    padding: clamp(20px, 5vw, 64px);
+}
+.rc-kartu {
+    width: min(100%, 1172px); min-height: 680px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    border-radius: 26px; border: 1px solid $garis; background: white;
+    overflow: hidden;
+}
+.rc-sampul {
+    background: #e2efff url("/asset/jogja.png") no-repeat center bottom / 100% auto;
+    padding: 46px clamp(32px, 4vw, 50px) 228px; border-radius: 24px;
+}
+.rc-cerita {
+    margin-top: 62px;
+    .rc-lokasi { display: flex; align-items: center; gap: 8px; color: $biru; font-weight: 700; }
+    .rc-slogan {
+        color: $tinta; font-size: clamp(2.1rem, 3.6vw, 3rem);
+        letter-spacing: -.035em; line-height: 1.16; margin: 14px 0; font-weight: 700;
+        span { display: block; color: $biru; }
+    }
+    p:last-child { max-width: 405px; margin: 0; font-size: 1.17rem; }
+}
+.rc-form {
+    display: grid; align-items: center; padding: 44px clamp(28px, 6vw, 84px);
+    & > div { min-width: 0; }
+    p { margin: 0 0 28px; font-size: 1.06rem; }
+    form { display: grid; gap: 20px; }
+    label { display: inline-block; font-weight: 700; margin-bottom: 6px; }
+    small { color: $redup; margin-top: 2px; }
+    .form-control { height: 52px; padding: 0 15px; border-color: #b5c7df; border-radius: 10px; color: $tinta; }
+    .form-control:focus { border-color: $biru; box-shadow: 0 0 0 3px #1557cf20; }
+    .rc-kirim {
+        margin-top: 12px; min-height: 54px; font-weight: 700;
+        color: white; background: $biru; border-radius: 10px; border: none;
+        span { margin-left: 5px; font-size: 1.2rem; }
+        &:hover { background: #0b42a3; }
+    }
+    .rc-pindah { margin-top: 26px; text-align: center; color: $redup; }
+}
+.rc-sandi {
+    position: relative;
+    input.form-control { padding-right: 54px; }
+    button {
+        position: absolute; right: 4px; top: 4px; height: 44px; width: 44px;
+        background: transparent; border: none; color: $redup; border-radius: 7px;
+        &:hover { color: $biru; }
+        &[aria-pressed="false"] .rc-garis { display: none; }
+    }
+}
+.rc-nav {
+    background: white; border-bottom: 1px solid $garis; padding: 15px 0;
+    .rc-peran { border-left: 1px solid $garis; padding-left: 16px; color: $redup; }
+    .rc-nama { max-width: 48%; }
+}
+.rc-panel {
+    padding-top: 48px; max-width: 960px;
+    ul { margin-top: 28px; }
+    .rc-unit {
+        display: flex; align-items: center; gap: 24px; padding: 18px 22px;
+        border: 1px solid $garis; border-radius: 14px; background: white;
+        margin-bottom: 10px; color: $redup; font-size: 15px; overflow-wrap: anywhere;
+        h2 { font-size: 19px; margin-bottom: 4px; }
+        small { color: $redup; font-weight: 400; font-size: 14px; margin-left: 5px; }
+        .rc-tarif { margin-left: auto; white-space: nowrap; }
+        strong { font-size: 18px; color: $biru; }
+    }
+}
+@media (max-width: 900px) {
+    .rc-kartu { grid-template-columns: 1fr; max-width: 510px; min-height: 0; }
+    .rc-cerita { display: none; }
+    .rc-sampul { padding: 18px 30px; border-bottom: 1px solid $garis; border-radius: 0; background: white; }
+    .rc-merek { font-size: 22px; gap: 6px; svg { width: 30px; } }
+    .rc-form { padding: 40px 30px; }
+}
+@media (max-width: 575px) {
+    .rc-akun { background: white; align-items: start; padding: 0; }
+    .rc-kartu { border: none; border-radius: 0; }
+    .rc-sampul { padding: 17px 22px; }
+    .rc-form {
+        padding: 32px 22px;
+        form { gap: 16px; }
+        p { font-size: 1rem; margin-bottom: 22px; }
+        .rc-kirim { margin-top: 6px; }
+        small { font-size: 12px; }
+    }
+    .rc-nav .rc-peran { display: none; }
+    .rc-nav .rc-nama { min-width: 0; }
+    .rc-panel {
+        padding: 32px 16px;
+        .rc-unit {
+            flex-wrap: wrap; gap: 10px; padding: 14px;
+            .rc-tarif { flex-basis: 100%; }
+        }
+    }
+}

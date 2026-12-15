@@ -13,6 +13,13 @@ return new class extends Migration
     {
         Schema::create('cars', function (Blueprint $table) {
             $table->id();
+            $table->string('code', 16)->unique();
+            $table->string('plate_no', 20)->unique();
+            $table->string('model', 100);
+            $table->unsignedTinyInteger('seats');
+            $table->enum('transmission', ['A', 'M']);
+            $table->unsignedBigInteger('daily_rate');
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
     }
